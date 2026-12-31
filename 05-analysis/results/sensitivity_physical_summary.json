@@ -1,0 +1,214 @@
+{
+  "seed": 20270102,
+  "n_events": 27,
+  "physical_matched_prewindow": {
+    "ret": {
+      "event_mean": 0.5910013726464024,
+      "control_mean": 0.874788193128727,
+      "mean_paired_difference_event_minus_control": -0.2837868204823247,
+      "paired_dz": -1.1118049479206649,
+      "bootstrap_CI95": [
+        -0.3625307661653669,
+        -0.2060864321087246
+      ],
+      "n_events_positive_diff": 1,
+      "n_events": 27,
+      "n_events_negative_diff": 26
+    },
+    "drsa": {
+      "event_mean": 0.06801439947621138,
+      "control_mean": 0.008579560754932805,
+      "mean_paired_difference_event_minus_control": 0.05943483872127856,
+      "paired_dz": 1.2473367434609726,
+      "bootstrap_CI95": [
+        0.044274057939614135,
+        0.07488195554447614
+      ],
+      "n_events_positive_diff": 25,
+      "n_events": 27,
+      "n_events_negative_diff": 2
+    },
+    "rmsd": {
+      "event_mean": 1.3125881795529966,
+      "control_mean": 1.2301670617527434,
+      "mean_paired_difference_event_minus_control": 0.08242111780025338,
+      "paired_dz": 0.4808467809061601,
+      "bootstrap_CI95": [
+        0.030865256168224154,
+        0.1407266357761842
+      ],
+      "n_events_positive_diff": 16,
+      "n_events": 27,
+      "n_events_negative_diff": 11
+    }
+  },
+  "correlations_with_delta_embedding": {
+    "diff_ret": {
+      "spearman_rho": -0.5555555555555555,
+      "spearman_p_two_sided": 0.002626330211896308,
+      "pearson_r": -0.41387228371432233,
+      "pearson_p_two_sided": 0.031867385460938244
+    },
+    "diff_drsa": {
+      "spearman_rho": 0.34004884004884,
+      "spearman_p_two_sided": 0.08265546656331203,
+      "pearson_r": 0.28616877560075765,
+      "pearson_p_two_sided": 0.1478745088323802
+    },
+    "diff_rmsd": {
+      "spearman_rho": 0.6440781440781441,
+      "spearman_p_two_sided": 0.0002885464274399303,
+      "pearson_r": 0.5532151511340665,
+      "pearson_p_two_sided": 0.0027618008931406543
+    },
+    "base_rmsf_patch": {
+      "spearman_rho": 0.5835273357758435,
+      "spearman_p_two_sided": 0.0013981986136022589,
+      "pearson_r": 0.5332564820829717,
+      "pearson_p_two_sided": 0.004180724089377594
+    },
+    "base_rsa_patch": {
+      "spearman_rho": 0.4323576741622721,
+      "spearman_p_two_sided": 0.024302492158370055,
+      "pearson_r": 0.45172185684373056,
+      "pearson_p_two_sided": 0.01801413225351677
+    },
+    "patch_size": {
+      "spearman_rho": -0.38694231201611906,
+      "spearman_p_two_sided": 0.04616149970257904,
+      "pearson_r": -0.32249277920730285,
+      "pearson_p_two_sided": 0.10088040452329694
+    }
+  },
+  "regressions_delta_embedding": {
+    "drsa_only": {
+      "predictors": [
+        "diff_drsa"
+      ],
+      "R2": 0.08189256812883683,
+      "adj_R2": 0.04516827085399022,
+      "params": {
+        "const": 0.9779472080641161,
+        "diff_drsa": 7.620884064882642
+      },
+      "pvalues": {
+        "const": 0.017919203371099778,
+        "diff_drsa": 0.14787450883237965
+      },
+      "n": 27
+    },
+    "contact_only": {
+      "predictors": [
+        "diff_ret"
+      ],
+      "R2": 0.17129026722690843,
+      "adj_R2": 0.13814187791598476,
+      "params": {
+        "const": 0.8469973200501811,
+        "diff_ret": -2.0575159280878736
+      },
+      "pvalues": {
+        "const": 0.02058412261680051,
+        "diff_ret": 0.03186738546093821
+      },
+      "n": 27
+    },
+    "drsa_contact": {
+      "predictors": [
+        "diff_drsa",
+        "diff_ret"
+      ],
+      "R2": 0.20401866346957898,
+      "adj_R2": 0.13768688542537733,
+      "params": {
+        "const": 0.9768063630722846,
+        "diff_drsa": -10.584523011607203,
+        "diff_ret": -3.8168660426064207
+      },
+      "pvalues": {
+        "const": 0.013600996168345616,
+        "diff_drsa": 0.33043413163879165,
+        "diff_ret": 0.0669619484862004
+      },
+      "n": 27
+    },
+    "drsa_baseline_rmsf": {
+      "predictors": [
+        "diff_drsa",
+        "base_rmsf_patch"
+      ],
+      "R2": 0.3355294810041718,
+      "adj_R2": 0.28015693775451944,
+      "params": {
+        "const": -0.9051037337516635,
+        "diff_drsa": 6.064338142396167,
+        "base_rmsf_patch": 1.4635188277429239
+      },
+      "pvalues": {
+        "const": 0.2124876424460209,
+        "diff_drsa": 0.18664160756493436,
+        "base_rmsf_patch": 0.0058233308757716816
+      },
+      "n": 27
+    },
+    "drsa_contact_rmsf_patchsize": {
+      "predictors": [
+        "diff_drsa",
+        "diff_ret",
+        "base_rmsf_patch",
+        "patch_size"
+      ],
+      "R2": 0.5040481272700216,
+      "adj_R2": 0.4138750595009345,
+      "params": {
+        "const": -2.7829062738415287,
+        "diff_drsa": -9.290286241698157,
+        "diff_ret": -4.129315641231892,
+        "base_rmsf_patch": 2.0589386200147315,
+        "patch_size": 0.14102583422409964
+      },
+      "pvalues": {
+        "const": 0.05465427619797112,
+        "diff_drsa": 0.30729548513590116,
+        "diff_ret": 0.021385905258137595,
+        "base_rmsf_patch": 0.0020418342299617503,
+        "patch_size": 0.1295023861385778
+      },
+      "n": 27
+    }
+  },
+  "binary_precursor_specificity": {
+    "control": {
+      "n_windows": 135,
+      "n_any_threshold_hit": 71,
+      "mean_hit_residues": 1.2518518518518518,
+      "mean_positive_residues": 0.7925925925925926,
+      "n_patch_precursor_positive": 29,
+      "fraction_patch_precursor_positive": 0.21481481481481482
+    },
+    "event": {
+      "n_windows": 27,
+      "n_any_threshold_hit": 26,
+      "mean_hit_residues": 2.5555555555555554,
+      "mean_positive_residues": 0.7037037037037037,
+      "n_patch_precursor_positive": 4,
+      "fraction_patch_precursor_positive": 0.14814814814814814
+    },
+    "fisher_exact_event_vs_control_patch_precursor": {
+      "table_rows_event_control_cols_yes_no": [
+        [
+          4,
+          23
+        ],
+        [
+          29,
+          106
+        ]
+      ],
+      "odds_ratio": 0.6356821589205397,
+      "two_sided_p": 0.6020225707532434
+    }
+  },
+  "S1_interpretation": "Event-window patches already show large physical changes in W_pre: native contact retention event mean 0.591 vs control 0.875 (27/27 events lower), delta RSA event 0.0680 vs control 0.0086 (25/27 higher). SLAE delta_emb correlates with physical changes and baseline patch RMSF; after adjusting for physical changes+baseline RMSF(+patch size) intercept no longer positive/significant. Criterion iv (not explained by concurrent physical changes/flexibility) is NOT met.",
+  "binary_precursor_interpretation": "Theta-defined patch precursor-positive rate is not enriched versus matched non-opening controls; it is lower in events (4/27) than controls (29/135). The binary precursor call is non-specific and not replicated across >=2 replicas for any recurrent patch. S2 binary claim not supported."
+}

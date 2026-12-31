@@ -94,5 +94,13 @@
     "stage": "G2",
     "decision": "G2 通过（S3）",
     "why": "用户明确授权长期目标自动推进、该跑的分析继续跑不要停。方法v1.1已写死：T0公共ATLAS轨迹+SLAE连续位移主终点；事件定义独立于嵌入；重复单位=蛋白/轨迹；预注册对照/零模型/失败判据；MD仅统计信号后。G2通过并锁定methods.md。"
+  },
+  {
+    "at": "2027-01-01T02:02:11",
+    "date": "2027-01-01",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Pilot verdict for 3mx7_A (G2-locked): continuous pre-opening SLAE displacement is strongly elevated vs matched controls, but event patches already show substantial contact loss/SASA increase in the same pre-window; binary threshold precursor is non-specific (4/27 events vs 29/135 controls) and not recurrent-supported in >=2 replicas. H1 as a distinct, reproducible pre-opening microenvironment precursor is NOT supported by this pilot. Do not launch MD; do not tune thresholds. Await second stable protein (1utg_A/2qev_A) only as replication of this negative verdict; primary result is a well-documented negative/confounded pilot.",
+    "why": "G2-locked primary P1 and S1/S2 sensitivity results: see 05-analysis/results/pilot_feasibility_summary.json and sensitivity_physical_summary.json."
   }
 ]

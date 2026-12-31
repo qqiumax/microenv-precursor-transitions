@@ -175,26 +175,47 @@ def main() -> int:
         if len(cw) == 0:
             print(f"no control windows for {chain}_R{rep}; nothing encoded")
             return 0
+        # Per-frame cache: control windows overlap heavily (20,385 window frames vs 4,134 unique
+        # frames for 3mx7_A). Encode each unique trajectory frame once, then slice windows.
+        required = sorted({int(f) for _, r in cw.iterrows() for f in range(int(r.window_start_frame_idx), int(r.window_end_frame_idx) + 1)})
+        cache_file = OUT / f"_cache_{chain}_R{rep}__controlframes__{ck_tag}.npz"
+        cache = {}
+        if cache_file.exists() and not args.force:
+            cz = np.load(cache_file, allow_pickle=False)
+            cache = {int(fi): cz["embeddings"][k] for k, fi in enumerate(cz["frame_indices"])}
+        missing = [f for f in required if f not in cache]
+        print(f"controls cache: required unique frames={len(required)}, cached={len(cache)}, missing={len(missing)}", flush=True)
+        BATCH = 128
+        for start in range(0, len(missing), BATCH):
+            need = missing[start:start + BATCH]
+            Enew, times_new, secs_new, peaks_new = parts.run_frames(need, progress=True)
+            for k, fi in enumerate(need):
+                cache[fi] = Enew[k]
+            keys = sorted(cache)
+            np.savez(cache_file, embeddings=np.stack([cache[k] for k in keys]), frame_indices=np.array(keys, dtype=np.int32))
+            print(f"  cache saved: {len(cache)}/{len(required)} frames, batch median={float(np.median(secs_new)):.3f}s max_peak={max(peaks_new):.2f}GB", flush=True)
         for _, row in cw.iterrows():
             cid = str(row.control_id)
             s, e = int(row.window_start_frame_idx), int(row.window_end_frame_idx)
             frames = list(range(max(0, s), min(len(parts.times_ps), e + 1)))
             out = OUT / f"{cid}__control__{ck_tag}.npz"
             if out.exists() and not args.force:
-                print("exists, skipping", out); continue
+                continue
             t0 = time.time()
-            E, times, secs, peaks = parts.run_frames(frames, progress=False)
-            prov = provenance(chain, rep, ck, f"control:{cid}", frames, times, secs, parts, peaks,
+            E = np.stack([cache[f] for f in frames])
+            times = [float(parts.times_ps[f]) for f in frames]
+            prov = provenance(chain, rep, ck, f"control:{cid}", frames, times, [], parts, [],
                               extra={"control_id": cid, "event_id": str(row.event_id),
                                      "t_start_frame_idx": int(row.t_start_frame_idx),
                                      "t_start_ns": float(row.t_start_ns),
                                      "window_pre_ns": PRE_NS, "window_post_ns": POST_NS,
+                                     "encoding_note": "sliced from per-frame encoded cache; timing per window not applicable",
                                      "elapsed_s": round(time.time()-t0, 2)})
             np.savez_compressed(out, embeddings=E, frame_indices=np.array(frames, dtype=np.int32),
                                 times_ps=np.array(times, dtype=np.float64), resids=np.array(parts.resids),
                                 resnames=np.array(parts.resnames), provenance_json=np.array(json.dumps(prov)))
             (OUT / f"{cid}__control__{ck_tag}.provenance.json").write_text(json.dumps(prov, indent=2), encoding="utf-8")
-            print(f"WROTE {out} shape={E.shape} elapsed={time.time()-t0:.1f}s median={prov['median_encode_s']}s", flush=True)
+            print(f"WROTE {out} shape={E.shape}", flush=True)
         return 0
     # events
     if not EVENTS.exists():

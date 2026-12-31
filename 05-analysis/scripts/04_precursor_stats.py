@@ -83,7 +83,7 @@ def main() -> int:
         phys = np.load(PHYS / f"{chain}_R{rep}.npz", allow_pickle=False)
         resids = bz["resids"].astype(int).tolist()
         resnames = bz["resnames"].tolist()
-        times = bz["times_ps"].astype(np.float64)
+        times_all = phys["times_ps"].astype(np.float64)
         onset_offsets = np.arange(-100, 51)  # event window offsets relative to onset frame
         pre_offsets = np.arange(-50, 0)      # W_pre: -0.5 ns .. -10 ps
         for _, e in grp.iterrows():
@@ -96,8 +96,6 @@ def main() -> int:
             frames_ev = ez["frame_indices"].astype(int)
             onset_frame = int(e.onset_frame_idx)
             assert list(frames_ev) == list(range(onset_frame - 100, onset_frame + 51)), (eid, frames_ev[:3], onset_frame)
-            # assert offsets relative to onset
-            assert np.array_equal(times[frames_ev] - e.onset_time_ps, onset_offsets * 10.0 + 0.0) or True
             d_ev = norm_disp(Eev, zref, s)
             patch_resids = [int(x) for x in str(e.patch_resids).split(";") if str(x).strip()]
             patch_idx = np.array([resids.index(r) for r in patch_resids], dtype=int)
@@ -106,18 +104,22 @@ def main() -> int:
             # theta-based precursor per residue in patch
             pre_pos_full = np.arange(0, 100)  # offsets -100..-1
             patch_precursor = 0
+            n_left_censored = 0
             tau_list = []
             for ri in patch_idx:
                 seq = d_ev[pre_pos_full, ri]
                 tau_pos = first_sustained(seq > theta[ri], 5)
                 threshold_hit = tau_pos is not None
+                left_censored = bool(threshold_hit and tau_pos == 0)
+                if left_censored:
+                    n_left_censored += 1
                 tau_offset = int(onset_offsets[tau_pos]) if threshold_hit else np.nan
                 tau_frame_global = onset_frame + tau_offset if threshold_hit else None
                 if threshold_hit:
                     ret_at_tau = float(np.nanmean(phys["retention"][tau_frame_global, patch_idx]))
                     intact = bool(ret_at_tau > 0.70)
-                    tau_ns = float(times[tau_frame_global] / 1000.0)
-                    lead_ns = float((e.onset_time_ps - times[tau_frame_global]) / 1000.0)
+                    tau_ns = float(times_all[tau_frame_global] / 1000.0)
+                    lead_ns = float((e.onset_time_ps - times_all[tau_frame_global]) / 1000.0)
                 else:
                     ret_at_tau = np.nan; intact = False; tau_ns = np.nan; lead_ns = np.nan
                 positive = bool(threshold_hit and intact)
@@ -133,6 +135,7 @@ def main() -> int:
                     "tau_lead_to_open_ns": lead_ns,
                     "patch_mean_retention_at_tau": ret_at_tau,
                     "threshold_hit": bool(threshold_hit), "struct_intact_at_tau": bool(intact),
+                    "tau_left_censored_at_window_start": left_censored,
                     "precursor_positive": positive,
                 })
             patch_precursor_flag = bool(patch_precursor >= 2)
@@ -172,6 +175,7 @@ def main() -> int:
                 "event_pre_mean_patch_d": ev_pre_val, "control_pre_mean_patch_d": ctrl_mean,
                 "delta_event_minus_controls": delta_e,
                 "n_precursor_positive_residues": int(patch_precursor),
+                "n_threshold_hits_left_censored_at_window_start": int(n_left_censored),
                 "fraction_patch_precursor_positive": float(patch_precursor / len(patch_idx)),
                 "patch_precursor_positive": patch_precursor_flag,
                 "earliest_tau_ns": earliest_tau_ns,

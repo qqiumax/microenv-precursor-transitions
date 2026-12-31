@@ -18,5 +18,10 @@
     "at": "2027-01-01T01:16:31",
     "stage": "S4",
     "msg": "G2 passed and methods.md locked (SHA256 0f3f902c...). 3mx7_A R1-R3 physical extraction done (90 residues, 717 heavy atoms, 10,001 frames each; baseline subgrid90; C-alpha RMSD median ~1.4 A). Prespecified event detection v1.1 yields 27 non-global-confounded persistent events for 3mx7_A (R1=14,R2=7,R3=6; patch sizes 3-14) plus 58 flagged global-confounded. Started SLAE baseline embedding extraction for 3mx7_A R1-R3."
+  },
+  {
+    "at": "2027-01-01T01:39:44",
+    "stage": "S4",
+    "msg": "3mx7_A primary SLAE event windows complete: 27 events x151 frames (4077 frames) encoded with base checkpoint; baseline embeddings R1-R3 complete. Started matched-control per-frame cache encoding (4134 unique frames for 135 control windows)."
   }
 ]

@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "C1",
+    "text": "In 3mx7_A pilot, pre-opening patch-mean normalized SLAE displacement was higher for events than matched non-opening controls: mean paired difference 1.431, paired dz 1.128, stratified bootstrap 95% CI 1.028 to 1.847, label-permutation p=9.999e-05, 23/27 events positive.",
+    "kind": "computed",
+    "ref": "",
+    "strength": "supports",
+    "status": "open",
+    "evidence": [
+      {
+        "artifact": "05-analysis/results/events_precursor_summary.csv",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/pilot_feasibility_summary.json",
+        "locator": ""
+      }
+    ],
+    "at": "2027-01-01T02:02:11"
+  },
+  {
+    "id": "C2",
+    "text": "The 3mx7_A elevation is not a distinct precursor beyond concurrent physical change: event patches already show lower pre-window native contact retention (mean 0.591 vs 0.875) and higher delta RSA (0.068 vs 0.0086); binary theta-defined precursor positivity is 4/27 events vs 29/135 controls (Fisher p=0.602), and no recurrent patch is supported in >=2 replicas.",
+    "kind": "computed",
+    "ref": "",
+    "strength": "cannot",
+    "status": "open",
+    "evidence": [
+      {
+        "artifact": "05-analysis/results/sensitivity_physical_summary.json",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/binary_precursor_event_vs_control.csv",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/events_precursor_summary.csv",
+        "locator": ""
+      }
+    ],
+    "at": "2027-01-01T02:02:11"
+  }
+]
