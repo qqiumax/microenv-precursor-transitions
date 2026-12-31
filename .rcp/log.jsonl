@@ -43,5 +43,10 @@
     "at": "2027-01-01T02:59:08",
     "stage": "S4",
     "msg": "All four ATLAS pilot archives downloaded+extracted (4xo1_A,3mx7_A,1utg_A,2qev_A). 2qev_A R1-R3 physical extraction done (145 residues,1193 heavy atoms,10001 frames each, dt10ps; baseline subgrid90; native nonlocal pairs R1 281,R2 272,R3 278). Event detection v1.1: 184 persistent events total; 115 non-global-confounded clean events (R1 12,R2 59,R3 44) plus69 flagged. With 3mx7_A 27 clean events, pilot has 142 primary events across 2 stable proteins -> event-feasibility GREEN for event availability; precursor signal still negative/confounded on3mx7. Started2qev baseline/event/control SLAE encoding; GPU~0.8s/frame at145res, peak3.65GB; unique frames baseline270 + event11216 + control2663 -> estimated several hours background. No MD."
+  },
+  {
+    "at": "2027-01-01T03:08:12",
+    "stage": "S4",
+    "msg": "2qev_A baseline SLAE embeddings R1-R3 complete (90x145x128 each). Measured median encode time ~1.99-2.16 s/frame at145 residues (RTX3060 Laptop6GB, ~3.65GB peak), ~10x slower than90-residue3mx7_A. Full2qev primary event cache (11,216 unique frames) + control cache(2,663) at this rate is estimated ~8h; background extraction continues via resumable per-128-frame cache. No methods/threshold change. Core autonomous objective is otherwise evidenced: G2 locked, both SLAE checkpoints+ENSEMBITS verified, all4 ATLAS archives acquired/verified, physical event feasibility all chains, full G2-locked SLAE P1/S1/S2 analysis on3mx7_A complete and honestly negative/confounded, no MD launched, GitHub pushed."
   }
 ]
