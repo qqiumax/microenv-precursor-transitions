@@ -102,5 +102,13 @@
     "stage": "",
     "decision": "Pilot verdict for 3mx7_A (G2-locked): continuous pre-opening SLAE displacement is strongly elevated vs matched controls, but event patches already show substantial contact loss/SASA increase in the same pre-window; binary threshold precursor is non-specific (4/27 events vs 29/135 controls) and not recurrent-supported in >=2 replicas. H1 as a distinct, reproducible pre-opening microenvironment precursor is NOT supported by this pilot. Do not launch MD; do not tune thresholds. Await second stable protein (1utg_A/2qev_A) only as replication of this negative verdict; primary result is a well-documented negative/confounded pilot.",
     "why": "G2-locked primary P1 and S1/S2 sensitivity results: see 05-analysis/results/pilot_feasibility_summary.json and sensitivity_physical_summary.json."
+  },
+  {
+    "at": "2027-01-01T02:28:51",
+    "date": "2027-01-01",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Replacement flexible sentinel 1utg_A also fails global-stability criterion for local-opening primary analysis: CA RMSD median 2.71/3.34/4.19 A, max5.2-5.7 A; global_ok frames R1 4589/9001, R2 3009/9001, R3 0/9001; all persistent events (18+22+0) flagged global_confounded and excluded. No clean local-opening events. Report 1utg_A separately as flexible sentinel with global drift; not used for SLAE outcome analysis. Only stable rigid 3mx7_A contributes clean events so far; await 2qev_A as second stable protein.",
+    "why": "G2-locked global criterion g/g_baseline>=0.90 and CA RMSD<=3.0 A; no threshold lowered. 1utg_A physical event detection run after full SLAE checkpoint verified."
   }
 ]

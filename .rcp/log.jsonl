@@ -23,5 +23,15 @@
     "at": "2027-01-01T01:39:44",
     "stage": "S4",
     "msg": "3mx7_A primary SLAE event windows complete: 27 events x151 frames (4077 frames) encoded with base checkpoint; baseline embeddings R1-R3 complete. Started matched-control per-frame cache encoding (4134 unique frames for 135 control windows)."
+  },
+  {
+    "at": "2027-01-01T02:23:27",
+    "stage": "S4",
+    "msg": "SLAE PDB-finetuned checkpoint complete and SHA256-verified (882,526,426 B, f0520fb4...), CUDA load verified. 1utg_A archive complete (SHA256 0eae817a...) extracted; physical extraction R1-R3 started. 2qev_A download started. 3mx7_A pilot results negative/confounded as recorded in C1/C2 and decision log."
+  },
+  {
+    "at": "2027-01-01T02:28:52",
+    "stage": "S4",
+    "msg": "1utg_A R1-R3 physical descriptors and event detection complete: zero non-global-confounded persistent events; flexible sentinel excluded like4xo1_A. SLAE PDB-finetuned checkpoint verified. 2qev_A download in progress ~16/81 parts."
   }
 ]

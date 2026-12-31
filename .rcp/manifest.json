@@ -38,5 +38,21 @@
     "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/3mx7_A",
     "added": "2027-01-01T01:08:43",
     "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0; assembled from verified 4MB range chunks"
+  },
+  {
+    "path": "tools/SLAE/checkpoints_raw/autoencoder_pdb.ckpt",
+    "sha256": "f0520fb4132e694f68170ef3744af94f2a399ebf448df3b8523cdaa2a8d92014",
+    "bytes": 882526426,
+    "source": "https://media.githubusercontent.com/media/ProteinDesignLab/SLAE/main/checkpoints/autoencoder_pdb.ckpt (Git LFS; repo ProteinDesignLab/SLAE v0.1)",
+    "added": "2027-01-01T02:18:51",
+    "note": "SLAE PDB-finetuned autoencoder checkpoint; SHA256 matches LFS pointer f0520fb4...; load_autoencoder CUDA verified"
+  },
+  {
+    "path": "04-data/raw/atlas/archives/1utg_A_protein.zip",
+    "sha256": "0eae817a7775d12c11432c8016a9e00ce166cd67c6233d32142b2d9a39f08771",
+    "bytes": 158322108,
+    "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/1utg_A",
+    "added": "2027-01-01T02:23:04",
+    "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0; SHA256 0eae817a..."
   }
 ]
