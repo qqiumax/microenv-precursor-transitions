@@ -1,0 +1,39 @@
+PDB,stratum,length,PDB_resolution,avg_RMSF,avg_gyration,alpha%,beta%,coil%,protein_name,organism,UniProt,no_contact
+3mx7_A,sheet,90,1.76,0.8,12.96,0,66,34,Fas apoptotic inhibitory molecule 1,H. sapiens,Q9NVQ4,True
+1qau_A,other,112,1.25,1.21,14.46,13,45,42,"Nitric oxide synthase, brain",R. norvegicus,P29476,True
+1ng6_A,helical,148,1.4,2.39,18.79,77,0,23,Uncharacterized protein YqeY,B. subtilis,P54464,True
+6l34_A,helical,68,1.996,1.19,14.74,85,0,15,FACT complex subunit SSRP1,H. sapiens,Q08945,True
+4zmk_A,helical,71,1.5,0.96,13.43,72,0,28,Telomere length regulator taz1,S. pombe,P79005,True
+1yu5_X,other,67,1.4,1.13,12.01,51,0,49,Villin-1,G. gallus,P02640,True
+1hoe_A,other,74,2.0,0.8,11.81,0,47,53,Alpha-amylase inhibitor HOE-467A,S. tendae,P01092,True
+2cwy_A,helical,94,1.85,0.63,12.66,71,2,27,DUF309 domain-containing protein,T. thermophilus,Q5SM75,True
+1lwb_A,helical,122,1.05,0.67,14.61,71,0,29,Phospholipase A2,S. violaceoruber,Q6UV28,True
+3enu_A,other,114,1.86,1.21,13.68,17,37,46,Beta/Gamma crystallin,N. multiformis,Q2YAE2,True
+1utg_A,helical,70,1.34,1.74,12.56,70,0,30,Uteroglobin,O. cuniculus,P02779,True
+1ifg_A,other,140,2.0,1.19,17.01,5,46,49,Ecotin,E. coli,P23827,True
+3fh2_A,helical,146,1.6,0.81,14.71,70,3,27,"ATPases with chaperone activity, ATP-binding subunit",C. glutamicum,Q8NMA0,True
+2ygs_A,helical,92,1.6,0.54,12.24,75,0,25,Apoptotic protease-activating factor 1,H. sapiens,O14727,True
+1bgf_A,helical,124,1.45,1.23,15.35,71,0,29,Signal transducer and activator of transcription 4,M. musculus,P42228,True
+1bxy_B,mixed,60,1.9,0.69,11.35,37,27,37,50S ribosomal protein L30,T. thermophilus,P74909,True
+1uoy_A,other,64,1.5,0.76,10.35,5,28,67,Bubble protein,P. brevicompactum,P83799,True
+3a7l_A,mixed,128,1.3,0.86,14.04,22,34,45,Glycine cleavage system H protein,E. coli,P0A6T9,True
+2w0g_A,helical,129,1.88,0.87,15.41,81,0,19,Hsp90 co-chaperone Cdc37,H. sapiens,Q16543,True
+2qt4_A,other,95,1.3,0.72,14.41,13,13,75,Scytovirin,S. varium,P86041,True
+1i2t_A,helical,61,1.04,0.73,10.91,82,0,18,E3 ubiquitin-protein ligase UBR5,H. sapiens,O95071,True
+2qev_A,helical,145,1.998,0.99,15.15,62,1,37,D7-related 4 protein,A. gambiae,Q9BIH3,True
+1qw2_A,mixed,102,1.5,1.94,13.57,24,32,44,DUF1805 domain-containing protein,T. acidophilum,Q9HIX0,True
+5ydn_A,helical,109,1.6,0.79,14.37,68,0,32,Gene product J,E. phage Mu,Q9T1V9,True
+1vcc_A,other,77,1.6,0.81,12.63,13,34,53,DNA topoisomerase 1B,V. virus,P68698,True
+2w0i_A,mixed,135,1.8,1.17,15.08,33,32,35,Twinfilin-2,H. sapiens,Q6IBS0,True
+5e5q_A,other,63,1.6,0.81,11.04,52,3,44,Snakin-1,S. tuberosum,Q948Z4,True
+2ppp_A,other,107,0.94,0.72,13.44,13,38,49,Peptidyl-prolyl cis-trans isomerase FKBP1A,H. sapiens,P62942,True
+6jv8_A,helical,76,1.582,1.77,13.84,64,0,36,Complement C5,R. norvegicus,P08650,True
+1bxy_A,mixed,60,1.9,0.67,11.4,32,27,42,50S ribosomal protein L30,T. thermophilus,P74909,True
+1whi_A,other,122,1.5,0.67,13.86,8,36,56,50S ribosomal protein L14,G. stearothermophilus,P04450,True
+1x3o_A,helical,80,1.5,0.64,11.85,62,2,35,Acyl carrier protein,T. thermophilus,Q5SL79,True
+2j6b_A,mixed,109,1.3,0.96,14.16,25,26,50,Viral protein,A. FILAMENTOUS VIRUS 1,-,True
+4xo1_A,mixed,60,1.802,2.31,14.53,45,40,15,Protein GnsA,E. coli,P0AC92,True
+1u6t_A,other,121,1.9,2.29,16.38,50,15,36,Adapter SH3BGRL,H. sapiens,O75368,True
+3onj_A,helical,97,1.92,0.93,15.61,91,0,9,t-SNARE VTI1,S. cerevisiae,Q04338,True
+2yzt_A,mixed,67,1.8,2.43,12.84,22,21,57,HicB family protein,T. thermophilus,Q5SHH4,True
+5uvr_A,mixed,98,1.7,1.4,15.37,20,44,36,PilO protein,P. aeruginosa,Q51353,True

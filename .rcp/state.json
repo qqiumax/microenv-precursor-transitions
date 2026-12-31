@@ -1,0 +1,95 @@
+{
+  "schema": 2,
+  "project": "microenv-precursor-transitions",
+  "created": "2026-12-31T23:16:46",
+  "updated": "2026-12-31T23:55:27",
+  "profile": "standard",
+  "deliverable": "manuscript",
+  "deadline": "2027-06-30",
+  "channels": [
+    "T0"
+  ],
+  "stages": {
+    "S0": {
+      "status": "done",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [
+        ".rcp/state.json"
+      ],
+      "reason": ""
+    },
+    "S1": {
+      "status": "done",
+      "updated": "2026-12-31T23:19:54",
+      "artifacts": [
+        "01-topic/topic.md"
+      ],
+      "reason": ""
+    },
+    "S2": {
+      "status": "done",
+      "updated": "2026-12-31T23:34:50",
+      "artifacts": [
+        "02-literature/literature.md"
+      ],
+      "reason": ""
+    },
+    "S3": {
+      "status": "doing",
+      "updated": "2026-12-31T23:55:27",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S4": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S5": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S6": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S7": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S8": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S9": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    },
+    "S10": {
+      "status": "pending",
+      "updated": "2026-12-31T23:16:46",
+      "artifacts": [],
+      "reason": ""
+    }
+  },
+  "gates": {
+    "G1": {
+      "stage": "S1",
+      "at": "2026-12-31T23:25:47",
+      "by": "user",
+      "note": "用户确认：可以，按这个范围做；MD 仅在我们先用 CPU/统计分析确认有信号后才作为证明实验，不先跑 MD；先做文献审创新性和可行性。"
+    }
+  },
+  "lock": null
+}

@@ -1,0 +1,6 @@
+# Prespecified pilot sentinels and pre-G2 replacement
+# 4xo1_A initial flexible sentinel: failed global-stability QC, reported separately
+4xo1_A
+3mx7_A
+2qev_A
+1utg_A

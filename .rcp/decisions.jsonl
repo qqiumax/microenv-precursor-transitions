@@ -1,0 +1,90 @@
+[
+  {
+    "at": "2026-12-31T23:16:46",
+    "date": "2026-12-31",
+    "kind": "init",
+    "stage": "S0",
+    "decision": "立项：microenv-precursor-transitions（standard / manuscript / T0）",
+    "why": "Temporal microenvironment transitions preceding local protein opening; feasibility-first restart after 5 prior project failures."
+  },
+  {
+    "at": "2026-12-31T23:16:46",
+    "date": "2026-12-31",
+    "kind": "stage",
+    "stage": "S0",
+    "decision": "立项登记完成（S0）",
+    "why": "容器与台账就绪"
+  },
+  {
+    "at": "2026-12-31T23:19:54",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Primary test narrowed to H1+H2 (pre-opening microenvironment precursor and its reproducible spatial/temporal organization) in ATLAS+SLAE; H3 mHDX energy-landscape link is conditional and not a G2 endpoint",
+    "why": "Source plan itself says first decision is ATLAS-SLAE pilot plus mHDX overlap audit; five prior failures motivate proving a small falsifiable signal before building the full experimental-validation machine."
+  },
+  {
+    "at": "2026-12-31T23:19:54",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Primary readout is continuous SLAE displacement; discrete tokens/K are secondary; opening is defined by conventional structural criteria independently of learned embeddings",
+    "why": "Prior protein-microenv-convergence failed on circular definitions from k-means tokens, collinearity and no matched null; continuous displacement plus independent physical outcome removes that failure mode."
+  },
+  {
+    "at": "2026-12-31T23:19:54",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Feasibility-first: two-week smoke test on 1-3 ATLAS chains and an mHDX overlap audit; no bulk archive download, no mdCATH/DynoDB until the primary pilot passes",
+    "why": "ATLAS raw archive is 13.2 TB; local RTX 3060 6GB; prior molecular-recovery-debt showed overbuilt analysis can collapse on an unconfirmed premise."
+  },
+  {
+    "at": "2026-12-31T23:25:47",
+    "date": "2026-12-31",
+    "kind": "gate",
+    "stage": "G1",
+    "decision": "G1 通过（S1）",
+    "why": "用户确认：可以，按这个范围做；MD 仅在我们先用 CPU/统计分析确认有信号后才作为证明实验，不先跑 MD；先做文献审创新性和可行性。"
+  },
+  {
+    "at": "2026-12-31T23:25:47",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "New MD is available but gated: only after prespecified statistical analysis of existing public trajectories shows a reproducible signal may targeted MD perturbation ('experiment') be proposed; no MD compute or GPU spend before that",
+    "why": "User's instruction: MD can run, but only after we confirm a statistical signal on CPU analysis; first audit novelty and feasibility in literature."
+  },
+  {
+    "at": "2026-12-31T23:34:49",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Novelty verdict: only defensible increment is the narrow temporal-precedence/organization question (continuous SLAE displacement before independently defined local opening, reproducible across replicas, beyond static/flexibility/order-invariant ensemble baselines); not SLAE sensitivity, not ENSEMBITS order-invariance, not directed-network methods, not discovery of local unfolding",
+    "why": "S2 literature: SLAE already reports R2=0.55 between embedding displacement and contact/SASA variability and smooth interpolation; ENSEMBITS authors explicitly exclude kinetic info; transfer entropy/Granger/directional residue networks are mature and applied to proteins incl. folding. See 02-literature/literature.md."
+  },
+  {
+    "at": "2026-12-31T23:34:50",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Feasibility verdict: proceed to S3 design only as feasibility-first; highest risk is event scarcity at 300 K/100 ns (literature timescales us-ms), then SLAE confounding/OOD and local install gaps; H3 mHDX remains conditional domain-level anchor",
+    "why": "S2 inspected ATLAS/mHDX/mdCATH/DynoDB papers, SLAE+ENSEMBITS repos via GitHub API and local env: SLAE checkpoints/inference exist (Apache-2.0) but torch_geometric/torch_scatter/torch_cluster/torch_sparse/atomworks/lightning/hydra/omegaconf absent and conda not on PATH; mHDX preprint Kan 2026 shows weak-only residue-level supervision Pearson 0.049."
+  },
+  {
+    "at": "2026-12-31T23:55:27",
+    "date": "2026-12-31",
+    "kind": "manual",
+    "stage": "",
+    "decision": "S3 started and user authorized installing/downloading SLAE and required software/data for the feasibility pilot; scope remains pilot subset (not the 13.2 TB ATLAS archive) and no MD simulations yet",
+    "why": "User: 方法设计启动吧，然后SLAE之类的数据全部安装下载."
+  },
+  {
+    "at": "2027-01-01T00:45:53",
+    "date": "2027-01-01",
+    "kind": "manual",
+    "stage": "",
+    "decision": "Pre-G2 calibration (before lock): flexible sentinel 4xo1_A shows global drift (baseline native-contact fraction ~0.91 falling to ~0.60-0.70; CA RMSD rising to 6-8 A) and would generate protein-wide spurious patches. Tightened global exclusion to g/g_baseline>=0.90 and CA RMSD<=3.0 A; capped local patch at <=20% residues; added 1utg_A from the prespecified high-RMSF candidate stratum as replacement flexible sentinel. 4xo1_A remains reported separately as failed sentinel. No contact/SASA/persistence threshold loosened; no SLAE trajectory embeddings inspected before amendment.",
+    "why": "S4 smoke test on 4xo1_A physical descriptors only. S1 requires excluding global unfolding; original absolute 0.70/5 A cutoffs admitted diffuse global compaction of this small flexible protein as thousands of per-residue contact losses. Methods v1.1 documents calibration transparently."
+  }
+]

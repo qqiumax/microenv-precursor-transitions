@@ -1,0 +1,28 @@
+# Local software environments / third-party checkouts and weights
+tools/venv_slae/
+tools/wheelhouse/
+tools/install_logs/
+tools/SLAE/checkpoints_raw/
+tools/SLAE/checkpoints/
+tools/SLAE/*.zip
+tools/slae-main.zip
+tools/Ensembits_release/
+tools/_slae_extract/
+tools/_speedtest.bin
+tools/_atlas_speed.bin
+
+# Resumable download fragments and temporary files
+*.parts/
+*.tmp
+*.assembling
+*.sha256.parts/
+
+# Raw large trajectory archives and extracted trajectories (keep small metadata)
+04-data/raw/atlas/archives/
+04-data/raw/atlas/extracted/
+04-data/derived/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

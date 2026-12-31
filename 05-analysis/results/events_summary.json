@@ -1,0 +1,59 @@
+{
+  "parameters": {
+    "contact_retention_max": 0.7,
+    "patch_delta_rsa_min": 0.1,
+    "patch_min_size": 3,
+    "persist_frames": 5,
+    "merge_gap_frames": 10,
+    "global_relative_native_fraction_min": 0.9,
+    "global_rmsd_max_A": 3.0,
+    "patch_max_fraction": 0.2,
+    "edge_exclusion_ns": 0.5,
+    "analysis_start_ns": 10.0
+  },
+  "per_replica": [
+    {
+      "chain": "4xo1_A",
+      "replica": 1,
+      "n_frames": 10001,
+      "n_analysis_frames": 9001,
+      "n_global_ok_analysis_frames": 0,
+      "n_global_fail_analysis_frames": 9001,
+      "n_contact_only_components_in_global_ok_frames": 0,
+      "n_contact_only_components_in_global_fail_frames": 13722,
+      "n_frame_events_corroborated": 0,
+      "n_events_persistent": 0,
+      "n_events_right_censored": 0,
+      "n_events_global_confounded_window": 0
+    },
+    {
+      "chain": "4xo1_A",
+      "replica": 2,
+      "n_frames": 10001,
+      "n_analysis_frames": 9001,
+      "n_global_ok_analysis_frames": 154,
+      "n_global_fail_analysis_frames": 8847,
+      "n_contact_only_components_in_global_ok_frames": 166,
+      "n_contact_only_components_in_global_fail_frames": 19319,
+      "n_frame_events_corroborated": 18,
+      "n_events_persistent": 0,
+      "n_events_right_censored": 0,
+      "n_events_global_confounded_window": 0
+    },
+    {
+      "chain": "4xo1_A",
+      "replica": 3,
+      "n_frames": 10001,
+      "n_analysis_frames": 9001,
+      "n_global_ok_analysis_frames": 297,
+      "n_global_fail_analysis_frames": 8704,
+      "n_contact_only_components_in_global_ok_frames": 200,
+      "n_contact_only_components_in_global_fail_frames": 10984,
+      "n_frame_events_corroborated": 82,
+      "n_events_persistent": 2,
+      "n_events_right_censored": 0,
+      "n_events_global_confounded_window": 2
+    }
+  ],
+  "n_events_total": 2
+}
