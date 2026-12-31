@@ -75,7 +75,8 @@ def main() -> int:
 
     # --- frame masks on actual timestamps ---
     baseline_all = (times_ps >= 1000.0) & (times_ps < 10000.0)
-    t_grid = np.arange(1000.0, 10000.0 + 1e-6, BASELINE_SUBGRID_PS)
+    # [1, 10) ns: exclude the 10.0 ns boundary itself (90 frames at 100 ps spacing)
+    t_grid = np.arange(1000.0, 10000.0 - 1e-6, BASELINE_SUBGRID_PS)
     baseline_sub = np.array([int(np.argmin(np.abs(times_ps - t))) for t in t_grid if np.min(np.abs(times_ps - t)) < 1e-3], dtype=int)
     analysis_mask = times_ps >= 10000.0
 

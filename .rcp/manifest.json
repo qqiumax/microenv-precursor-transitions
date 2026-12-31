@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "path": "tools/SLAE/checkpoints_raw/autoencoder.ckpt",
+    "sha256": "ac5bf9613209fc310145e58f1aa7ddc9111d833a131488fe30ea738d51f7bb99",
+    "bytes": 882525854,
+    "source": "https://media.githubusercontent.com/media/ProteinDesignLab/SLAE/main/checkpoints/autoencoder.ckpt (Git LFS, repo ProteinDesignLab/SLAE)",
+    "added": "2027-01-01T00:49:06",
+    "note": "SLAE base autoencoder checkpoint; SHA256 matches LFS pointer ac5bf961..."
+  },
+  {
+    "path": "tools/Ensembits_release/ckpt/bioemu_cath_misato_lam10/best.pt",
+    "sha256": "f2023eb670c8d230350a1365aeec62d4d712dce91338442399087178a61d39b4",
+    "bytes": 16754233,
+    "source": "existing verified cache D:\\workspace\\research\\.dsh-verify\\Ensembits_release (repo OliverLaboratory/Ensembits commit 138702d66f3791a62c848a0955d82704459e639b), copied to tools/Ensembits_release",
+    "added": "2027-01-01T00:49:06",
+    "note": "ENSEMBITS reported checkpoint"
+  },
+  {
+    "path": "04-data/raw/atlas/metadata/2024_11_18_ATLAS_info.tsv",
+    "sha256": "844c52cbc829fb3a47bf91ecaa4209cc00be689c7ea401c814091ca68fb6ebe6",
+    "bytes": 1801991,
+    "source": "https://www.dsimb.inserm.fr/ATLAS/data/download/distributions/2024_11_18_ATLAS_info.tsv",
+    "added": "2027-01-01T00:49:06",
+    "note": "ATLAS v2 metadata 1938 entries; CC-BY-NC 4.0"
+  },
+  {
+    "path": "04-data/raw/atlas/archives/4xo1_A_protein.zip",
+    "sha256": "8980af37f9c07a0a71f7dc0527e036e8e03ae2c689977e2803c052ea7ac4b7a0",
+    "bytes": 140573777,
+    "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/4xo1_A",
+    "added": "2027-01-01T00:49:07",
+    "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0"
+  }
+]
