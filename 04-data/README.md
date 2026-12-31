@@ -6,7 +6,7 @@
 
 | Resource | Role | Access / version | License / terms | Status |
 |---|---|---|---|---|
-| ATLAS v2 (main dataset) | Primary all-atom MD trajectories | https://www.dsimb.inserm.fr/ATLAS/ ; distribution metadata `2024_11_18_ATLAS_info.tsv`; REST `https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/{metadata,protein,analysis,total}/{chain}` | **CC-BY-NC 4.0**; non-commercial academic use, attribution required | metadata + `4xo1_A` complete; `3mx7_A` assembling; `2qev_A`, `1utg_A` downloading |
+| ATLAS v2 (main dataset) | Primary all-atom MD trajectories | https://www.dsimb.inserm.fr/ATLAS/ ; distribution metadata `2024_11_18_ATLAS_info.tsv`; REST `https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/{metadata,protein,analysis,total}/{chain}` | **CC-BY-NC 4.0**; non-commercial academic use, attribution required | metadata + `4xo1_A` complete (failed sentinel); `3mx7_A` complete, extracted, physical descriptors/event catalogue done, SLAE baseline + event windows in progress; `2qev_A`, `1utg_A` pending — ATLAS server throttled/stopped responding to new connections at ~01:28, download paused for cooldown and resumable |
 | SLAE public inference release v0.1 | Framewise residue local-environment encoder (primary representation) | https://github.com/ProteinDesignLab/SLAE ; source commit `d7e86cb0d0ceef732fd6a1f2ddbd0a922f4ab841` (2026-12-01); release v0.1 | Apache-2.0 (code); checkpoint distributed in same repo via Git LFS | base `autoencoder.ckpt` downloaded and SHA256-verified; PDB-finetuned `autoencoder_pdb.ckpt` partially downloaded, resumable |
 | ENSEMBITS | Order-invariant ensemble comparator | https://github.com/OliverLaboratory/Ensembits ; copied from existing verified cache, commit `138702d66f3791a62c848a0955d82704459e639b`; reported checkpoint `bioemu_cath_misato_lam10` | MIT | complete local copy under `tools/Ensembits_release/`; loads in system Python; checkpoint hash registered |
 | mdCATH, DynoDB | Conditional secondary generalization only | DOIs 10.1038/s41597-024-04140-z ; 10.1038/s41597-026-07759-2 | not downloaded; not needed for primary pilot | deferred until a primary ATLAS signal exists |
@@ -32,9 +32,9 @@ No T1/T2/T3 data, human/animal subjects, IRB, or wet-lab safety review is involv
 | Chain | Role | Protein archive size (bytes) | SHA256 | Extracted? |
 |---|---|---:|---|---|
 | `4xo1_A` | Initial flexible mixed sentinel; **failed global-stability QC**, reported separately | 140,573,777 | `8980af37f9c07a0a71f7dc0527e036e8e03ae2c689977e2803c052ea7ac4b7a0` | yes (`extracted/4xo1_A/`) |
-| `3mx7_A` | Rigid β-sheet sentinel | 203,632,647 | pending assembly completion | pending |
-| `2qev_A` | Intermediate helical-rich sentinel | 335,988,721 | pending | pending |
-| `1utg_A` | Replacement flexible helical sentinel (pre-G2 expansion) | 158,322,108 | pending | pending |
+| `3mx7_A` | Rigid β-sheet sentinel (90 aa, chain A) | 203,632,647 | `954198d8c0914d91e188570878ddf667c781be3fad050f7940611d9c30b15f54` (computed; zip extracted successfully) | yes (`extracted/3mx7_A/`, 3 × `*_fit.xtc` ≈67.7 MB each) |
+| `2qev_A` | Intermediate helical-rich sentinel | 335,988,721 | pending | pending download after cooldown |
+| `1utg_A` | Replacement flexible helical sentinel (pre-G2 expansion) | 158,322,108 | pending | pending download after cooldown; fresh single-connection probe at 01:28 returned HTTP 000/0 bytes |
 
 ATLAS API `protein` archive contents verified for `4xo1_A`: `<chain>.pdb`, `R{1,2,3}.tpr`, `R{1,2,3}_fit.xtc`, `README.txt`. README states each trajectory is 100 ns with frames saved every 10 ps; actual mdtraj inspection: **10,001 frames per replica, t=0…100,000 ps, dt=10 ps**, 985 atoms (including hydrogens) and 486 heavy atoms for 60-residue `4xo1_A`. The README's “10,000 frames” is nominal; actual stored frame count including t=0 is 10,001. Trajectories are protein-only, PBC removed, aligned (`*_fit.xtc`). No solvent in `protein` archives; `total` archives (~2–2.7 GB/chain) not downloaded.
 
@@ -90,6 +90,7 @@ Primary definition v1.1 (see `03-methods/methods.md`): analysis t≥10 ns and in
 
 - `tools/venv_slae/Scripts/python.exe 05-analysis/scripts/00_slae_smoke.py`: real-frame benchmark, writes `05-analysis/results/slae_smoke_benchmark.json`. 12 frames of `4xo1_A R2` (indices 100…5000) + model load; verified embeddings finite shape (60,128); per-frame encode after warmup ~0.12–0.17 s; peak allocated ~2.08 GB.
 - `tools/venv_slae/Scripts/python.exe 05-analysis/scripts/03_extract_slae.py --chain <chain> --replica <r> --kind baseline|events --checkpoint autoencoder.ckpt [--force]`: encodes baseline subgrid [1,10) ns (90 frames) and/or eligible primary event windows `[t_open−1.0 ns, t_open+0.5 ns]` at every saved 10 ps frame. Outputs `05-analysis/results/embeddings/<chain>_R<r>__baseline__base.npz` and `<event_id>__event__base.npz` with provenance JSON. No imputation, no embedding outcome analysis performed yet at time of this README update.
+- `tools/fetch_curl_ps.ps1` / `tools/fetch_curl_parallel.py`: curl-based Range fallbacks written after Python requests stalled on ATLAS tail chunks. PowerShell `Start-Process` workers worked; Python subprocess workers and high concurrency did not receive bytes reliably. For `3mx7_A`, final six 4 MB chunks were fetched by six curl processes then verified/assembled by `fetch_lfs_parallel.py` (all 49 parts exact size, SHA256 recorded). `1utg_A` download remains resumable; partial zero-byte directories were cleaned. ENSEMBITS checkpoint was verified loadable via system Python.
 
 ## 5. Seeds / randomization
 
@@ -100,6 +101,14 @@ Primary definition v1.1 (see `03-methods/methods.md`): analysis t≥10 ns and in
 
 - `4xo1_A`: initial flexible mixed sentinel; S4 physical QC showed global conformational drift (native-contact fraction ~0.91 baseline → ~0.60–0.70 late, Cα RMSD up to ~6–8 Å; first-pass event detector produced thousands of diffuse contact-loss components). Declared **failed sentinel for local-opening primary analysis** before G2 lock and before any SLAE trajectory outcome analysis; all its outputs kept and reported separately. Replacement `1utg_A` added from same prespecified candidate frame / high-flexibility stratum. No opening contact/SASA/persistence threshold was loosened; only global-perturbation exclusion tightened and patch size capped (v1.1).
 - No other exclusions yet.
+
+## 6b. Physical QC for stable sentinel `3mx7_A` (preliminary)
+
+`3mx7_A` R1–R3: 90 residues, 1,440 atoms (717 heavy), 10,001 frames each, dt=10 ps, baseline subgrid90 frames, 204 native nonlocal residue pairs per replica; mdtraj physical extraction ~143–148 s per replica. QC: baseline global native-contact fraction median 0.9118; analysis global fraction minimum 0.779 (R1), 0.755 (R2); Cα RMSD median 1.37–1.40 Å, max 2.12 Å (R1), 2.64 Å (R2). Full `*.qc.json` files under gitignored `04-data/derived/physical/`. R3 QC produced by same script; see file. Under G2-locked v1.1 event criteria, `3mx7_A` has 27 primary (non-global-confounded) persistent local-opening events: R1=14, R2=7, R3=6; patch sizes 3–14. Another 58 persistent events are flagged `global_confounded_within_0p5ns=True` and excluded from primary SLAE encoding. Event-level list is in `05-analysis/results/events.csv`; summary in `events_summary.json`. These are physical event candidates only; no precursor signal has been tested yet at the time of this entry.
+
+Matched controls: `05-analysis/scripts/02b_sample_controls.py` with seed20270101 sampled 135 non-opening control windows (5 per each of 27 primary events) from the same protein/replica, respecting G2-locked global and distance criteria; output `05-analysis/results/control_windows.csv`, summary `control_windows_summary.json`. Distribution: R1 n=70 controls t_start 48.98–89.85 ns (1533 eligible pseudo-onsets); R2 n=35 controls 11.94–43.47 ns (1806 eligible); R3 n=30 controls 28.11–30.48 ns (249 eligible). R3 eligible control candidates are confined to a narrow calm interval because most frames fail the global criterion or lie near flagged events; this is a limitation to report, not a tuned choice.
+
+Event-window SLAE extraction: `03_extract_slae.py --kind events` for `3mx7_A` R1–R3, 27 events ×151 frames =4,077 frames total; baseline embeddings for R1–R3 already written (each shape90×90×128, ~0.22 s/frame, peak ~2.16 GB). Event-window extraction in progress at this update; `--kind controls` was added to encode the 135 sampled control windows with the same featurizer/normalization.
 
 ## 7. Version changes
 

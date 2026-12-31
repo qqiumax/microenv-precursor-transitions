@@ -136,7 +136,7 @@ def main() -> int:
     ap.add_argument("--chain", required=True)
     ap.add_argument("--replica", type=int, required=True, choices=[1, 2, 3])
     ap.add_argument("--checkpoint", default="autoencoder.ckpt")
-    ap.add_argument("--kind", choices=["baseline", "events"], required=True)
+    ap.add_argument("--kind", choices=["baseline", "events", "controls"], required=True)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     chain, rep = args.chain, args.replica
@@ -164,6 +164,37 @@ def main() -> int:
                             resnames=np.array(parts.resnames), provenance_json=np.array(json.dumps(prov)))
         (OUT / f"{chain}_R{rep}__baseline__{ck_tag}.provenance.json").write_text(json.dumps(prov, indent=2), encoding="utf-8")
         print(f"WROTE {out} shape={E.shape} elapsed={time.time()-t0:.1f}s median={prov['median_encode_s']}s", flush=True)
+        return 0
+    if args.kind == "controls":
+        ctrl_path = ROOT / "05-analysis" / "results" / "control_windows.csv"
+        if not ctrl_path.exists():
+            print("control_windows.csv missing; run 02b_sample_controls.py first", file=sys.stderr)
+            return 2
+        cw = pd.read_csv(ctrl_path)
+        cw = cw[(cw.chain == chain) & (cw.replica == rep)]
+        if len(cw) == 0:
+            print(f"no control windows for {chain}_R{rep}; nothing encoded")
+            return 0
+        for _, row in cw.iterrows():
+            cid = str(row.control_id)
+            s, e = int(row.window_start_frame_idx), int(row.window_end_frame_idx)
+            frames = list(range(max(0, s), min(len(parts.times_ps), e + 1)))
+            out = OUT / f"{cid}__control__{ck_tag}.npz"
+            if out.exists() and not args.force:
+                print("exists, skipping", out); continue
+            t0 = time.time()
+            E, times, secs, peaks = parts.run_frames(frames, progress=False)
+            prov = provenance(chain, rep, ck, f"control:{cid}", frames, times, secs, parts, peaks,
+                              extra={"control_id": cid, "event_id": str(row.event_id),
+                                     "t_start_frame_idx": int(row.t_start_frame_idx),
+                                     "t_start_ns": float(row.t_start_ns),
+                                     "window_pre_ns": PRE_NS, "window_post_ns": POST_NS,
+                                     "elapsed_s": round(time.time()-t0, 2)})
+            np.savez_compressed(out, embeddings=E, frame_indices=np.array(frames, dtype=np.int32),
+                                times_ps=np.array(times, dtype=np.float64), resids=np.array(parts.resids),
+                                resnames=np.array(parts.resnames), provenance_json=np.array(json.dumps(prov)))
+            (OUT / f"{cid}__control__{ck_tag}.provenance.json").write_text(json.dumps(prov, indent=2), encoding="utf-8")
+            print(f"WROTE {out} shape={E.shape} elapsed={time.time()-t0:.1f}s median={prov['median_encode_s']}s", flush=True)
         return 0
     # events
     if not EVENTS.exists():

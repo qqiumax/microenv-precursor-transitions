@@ -86,5 +86,13 @@
     "stage": "",
     "decision": "Pre-G2 calibration (before lock): flexible sentinel 4xo1_A shows global drift (baseline native-contact fraction ~0.91 falling to ~0.60-0.70; CA RMSD rising to 6-8 A) and would generate protein-wide spurious patches. Tightened global exclusion to g/g_baseline>=0.90 and CA RMSD<=3.0 A; capped local patch at <=20% residues; added 1utg_A from the prespecified high-RMSF candidate stratum as replacement flexible sentinel. 4xo1_A remains reported separately as failed sentinel. No contact/SASA/persistence threshold loosened; no SLAE trajectory embeddings inspected before amendment.",
     "why": "S4 smoke test on 4xo1_A physical descriptors only. S1 requires excluding global unfolding; original absolute 0.70/5 A cutoffs admitted diffuse global compaction of this small flexible protein as thousands of per-residue contact losses. Methods v1.1 documents calibration transparently."
+  },
+  {
+    "at": "2027-01-01T01:16:24",
+    "date": "2027-01-01",
+    "kind": "gate",
+    "stage": "G2",
+    "decision": "G2 通过（S3）",
+    "why": "用户明确授权长期目标自动推进、该跑的分析继续跑不要停。方法v1.1已写死：T0公共ATLAS轨迹+SLAE连续位移主终点；事件定义独立于嵌入；重复单位=蛋白/轨迹；预注册对照/零模型/失败判据；MD仅统计信号后。G2通过并锁定methods.md。"
   }
 ]

@@ -2,7 +2,7 @@
   "schema": 2,
   "project": "microenv-precursor-transitions",
   "created": "2026-12-31T23:16:46",
-  "updated": "2026-12-31T23:55:27",
+  "updated": "2027-01-01T01:16:31",
   "profile": "standard",
   "deliverable": "manuscript",
   "deadline": "2027-06-30",
@@ -35,14 +35,16 @@
       "reason": ""
     },
     "S3": {
-      "status": "doing",
-      "updated": "2026-12-31T23:55:27",
-      "artifacts": [],
+      "status": "done",
+      "updated": "2027-01-01T01:16:23",
+      "artifacts": [
+        "03-methods/methods.md"
+      ],
       "reason": ""
     },
     "S4": {
-      "status": "pending",
-      "updated": "2026-12-31T23:16:46",
+      "status": "doing",
+      "updated": "2027-01-01T01:16:31",
       "artifacts": [],
       "reason": ""
     },
@@ -89,7 +91,19 @@
       "at": "2026-12-31T23:25:47",
       "by": "user",
       "note": "用户确认：可以，按这个范围做；MD 仅在我们先用 CPU/统计分析确认有信号后才作为证明实验，不先跑 MD；先做文献审创新性和可行性。"
+    },
+    "G2": {
+      "stage": "S3",
+      "at": "2027-01-01T01:16:24",
+      "by": "user",
+      "note": "用户明确授权长期目标自动推进、该跑的分析继续跑不要停。方法v1.1已写死：T0公共ATLAS轨迹+SLAE连续位移主终点；事件定义独立于嵌入；重复单位=蛋白/轨迹；预注册对照/零模型/失败判据；MD仅统计信号后。G2通过并锁定methods.md。"
     }
   },
-  "lock": null
+  "lock": {
+    "at": "2027-01-01T01:16:24",
+    "reason": "用户明确授权长期目标自动推进、该跑的分析继续跑不要停。方法v1.1已写死：T0公共ATLAS轨迹+SLAE连续位移主终点；事件定义独立于嵌入；重复单位=蛋白/轨迹；预注册对照/零模型/失败判据；MD仅统计信号后。G2通过并锁定methods.md。",
+    "files": {
+      "03-methods/methods.md": "0f3f902c0f2f1cb74e2a4f0bd9c973b60a5cb4de379f7e08b35718066835e15e"
+    }
+  }
 }

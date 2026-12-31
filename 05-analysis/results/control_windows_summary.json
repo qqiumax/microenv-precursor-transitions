@@ -1,0 +1,14 @@
+{
+  "seed": 20270101,
+  "n_controls_per_event": 5,
+  "n_controls": 135,
+  "n_events_with_controls": 27,
+  "parameters": {
+    "global_rel_min": 0.9,
+    "rmsd_max_A": 3.0,
+    "pre_frames": 100,
+    "post_frames": 50,
+    "extended_pre_frames": 150,
+    "min_distance_event_frames": 200
+  }
+}

@@ -13,5 +13,10 @@
     "at": "2027-01-01T00:45:53",
     "stage": "S3",
     "msg": "S4/feasibility in progress: SLAE base checkpoint verified SHA256 and encode tested on one real PDB frame (60 residues, 128-d residue embedding, finite, peak ~2.0 GB GPU, ~1.1 s first frame incl warmup). ENSEMBITS loads. ATLAS 4xo1_A R1-R3 physical extraction completed (10,001 frames each, dt10ps); event detection shows 4xo1_A globally unstable, excluded. 3mx7_A/2qev_A/1utg_A downloads in progress; PDB-finetuned SLAE checkpoint download in progress."
+  },
+  {
+    "at": "2027-01-01T01:16:31",
+    "stage": "S4",
+    "msg": "G2 passed and methods.md locked (SHA256 0f3f902c...). 3mx7_A R1-R3 physical extraction done (90 residues, 717 heavy atoms, 10,001 frames each; baseline subgrid90; C-alpha RMSD median ~1.4 A). Prespecified event detection v1.1 yields 27 non-global-confounded persistent events for 3mx7_A (R1=14,R2=7,R3=6; patch sizes 3-14) plus 58 flagged global-confounded. Started SLAE baseline embedding extraction for 3mx7_A R1-R3."
   }
 ]

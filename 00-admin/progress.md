@@ -2,15 +2,15 @@
 # microenv-precursor-transitions 进度
 
 - profile：standard · 交付物：manuscript · 数据通道：T0
-- 截止：2027-06-30 · 更新：2026-12-31T23:55:27
+- 截止：2027-06-30 · 更新：2027-01-01T01:16:31
 
 | 阶段 | 状态 | 产物 | 关卡 |
 |---|---|---|---|
 | S0 立项登记 | done | .rcp/state.json |  |
 | S1 选题与问题定义 | done | 01-topic/topic.md | G1 ✔ 2026-12-31 |
 | S2 文献检索与综述 | done | 02-literature/literature.md |  |
-| S3 方法与设计 | doing | 03-methods/methods.md | G2 |
-| S4 数据采集与冻结 | pending | — | G3 |
+| S3 方法与设计 | done | 03-methods/methods.md | G2 ✔ 2027-01-01 |
+| S4 数据采集与冻结 | doing | 04-data/README.md | G3 |
 | S5 分析与统计 | pending | — |  |
 | S6 图表 | pending | — |  |
 | S7 初稿 | pending | — | G4 |
@@ -20,7 +20,7 @@
 
 ## 下一步
 
-> 写 03-methods/methods.md：数据通道 + 变量 + 重复 + 功效 + 统计判据
+> 收数据并 rcp manifest add；04-data/README.md 写来源/命令/哈希
 
 ## 阻塞
 

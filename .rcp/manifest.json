@@ -30,5 +30,13 @@
     "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/4xo1_A",
     "added": "2027-01-01T00:49:07",
     "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0"
+  },
+  {
+    "path": "04-data/raw/atlas/archives/3mx7_A_protein.zip",
+    "sha256": "954198d8c0914d91e188570878ddf667c781be3fad050f7940611d9c30b15f54",
+    "bytes": 203632647,
+    "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/3mx7_A",
+    "added": "2027-01-01T01:08:43",
+    "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0; assembled from verified 4MB range chunks"
   }
 ]
