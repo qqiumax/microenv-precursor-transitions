@@ -24,6 +24,7 @@ tools/_atlas_speed.bin
 
 # Large derived embedding arrays (summary tables/provenance JSON remain tracked)
 05-analysis/results/embeddings/_cache_*.npz
+05-analysis/results/embeddings/*__baseline__*.npz
 05-analysis/results/embeddings/*__event__*.npz
 05-analysis/results/embeddings/*__control__*.npz
 

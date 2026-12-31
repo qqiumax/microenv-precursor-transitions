@@ -1,8 +1,8 @@
 {
   "seed": 20270101,
   "n_controls_per_event": 5,
-  "n_controls": 135,
-  "n_events_with_controls": 27,
+  "n_controls": 710,
+  "n_events_with_controls": 142,
   "parameters": {
     "global_rel_min": 0.9,
     "rmsd_max_A": 3.0,

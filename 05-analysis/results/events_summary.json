@@ -55,6 +55,48 @@
       "n_events_global_confounded_window": 0
     },
     {
+      "chain": "2qev_A",
+      "replica": 1,
+      "n_frames": 10001,
+      "n_analysis_frames": 9001,
+      "n_global_ok_analysis_frames": 7186,
+      "n_global_fail_analysis_frames": 1815,
+      "n_contact_only_components_in_global_ok_frames": 16608,
+      "n_contact_only_components_in_global_fail_frames": 6156,
+      "n_frame_events_corroborated": 3553,
+      "n_events_persistent": 50,
+      "n_events_right_censored": 0,
+      "n_events_global_confounded_window": 38
+    },
+    {
+      "chain": "2qev_A",
+      "replica": 2,
+      "n_frames": 10001,
+      "n_analysis_frames": 9001,
+      "n_global_ok_analysis_frames": 9001,
+      "n_global_fail_analysis_frames": 0,
+      "n_contact_only_components_in_global_ok_frames": 13960,
+      "n_contact_only_components_in_global_fail_frames": 0,
+      "n_frame_events_corroborated": 3793,
+      "n_events_persistent": 60,
+      "n_events_right_censored": 0,
+      "n_events_global_confounded_window": 1
+    },
+    {
+      "chain": "2qev_A",
+      "replica": 3,
+      "n_frames": 10001,
+      "n_analysis_frames": 9001,
+      "n_global_ok_analysis_frames": 7716,
+      "n_global_fail_analysis_frames": 1285,
+      "n_contact_only_components_in_global_ok_frames": 12958,
+      "n_contact_only_components_in_global_fail_frames": 2332,
+      "n_frame_events_corroborated": 5580,
+      "n_events_persistent": 74,
+      "n_events_right_censored": 0,
+      "n_events_global_confounded_window": 30
+    },
+    {
       "chain": "3mx7_A",
       "replica": 1,
       "n_frames": 10001,
@@ -139,5 +181,5 @@
       "n_events_global_confounded_window": 2
     }
   ],
-  "n_events_total": 127
+  "n_events_total": 311
 }

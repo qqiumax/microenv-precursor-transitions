@@ -54,5 +54,13 @@
     "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/1utg_A",
     "added": "2027-01-01T02:23:04",
     "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0; SHA256 0eae817a..."
+  },
+  {
+    "path": "04-data/raw/atlas/archives/2qev_A_protein.zip",
+    "sha256": "24b04d4bbd418ad77bbdf71e21012226776833b4959bbf5e246325d9e0aa4e54",
+    "bytes": 335988721,
+    "source": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/2qev_A",
+    "added": "2027-01-01T02:43:22",
+    "note": "ATLAS protein-only trajectories R1-R3 + tpr + pdb + README; CC-BY-NC 4.0; SHA256 24b04d4b..."
   }
 ]

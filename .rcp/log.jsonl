@@ -33,5 +33,15 @@
     "at": "2027-01-01T02:28:52",
     "stage": "S4",
     "msg": "1utg_A R1-R3 physical descriptors and event detection complete: zero non-global-confounded persistent events; flexible sentinel excluded like4xo1_A. SLAE PDB-finetuned checkpoint verified. 2qev_A download in progress ~16/81 parts."
+  },
+  {
+    "at": "2027-01-01T02:43:33",
+    "stage": "S4",
+    "msg": "2qev_A archive complete SHA256 24b04d4b..., extracted; physical descriptor extraction R1-R3 started. All four pilot archives now downloaded (4xo1_A,3mx7_A,1utg_A,2qev_A)."
+  },
+  {
+    "at": "2027-01-01T02:59:08",
+    "stage": "S4",
+    "msg": "All four ATLAS pilot archives downloaded+extracted (4xo1_A,3mx7_A,1utg_A,2qev_A). 2qev_A R1-R3 physical extraction done (145 residues,1193 heavy atoms,10001 frames each, dt10ps; baseline subgrid90; native nonlocal pairs R1 281,R2 272,R3 278). Event detection v1.1: 184 persistent events total; 115 non-global-confounded clean events (R1 12,R2 59,R3 44) plus69 flagged. With 3mx7_A 27 clean events, pilot has 142 primary events across 2 stable proteins -> event-feasibility GREEN for event availability; precursor signal still negative/confounded on3mx7. Started2qev baseline/event/control SLAE encoding; GPU~0.8s/frame at145res, peak3.65GB; unique frames baseline270 + event11216 + control2663 -> estimated several hours background. No MD."
   }
 ]

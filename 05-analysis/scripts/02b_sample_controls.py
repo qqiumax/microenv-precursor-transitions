@@ -32,9 +32,16 @@ EXT_PRE_FRAMES = 150  # 1.5 ns
 
 def main():
     ev = pd.read_csv(RES / "events.csv")
+    out_path = RES / "control_windows.csv"
+    existing = pd.read_csv(out_path) if out_path.exists() else pd.DataFrame()
+    # Preserve already-sampled chains (their RNG stream was consumed in the original run);
+    # new chains get a fresh RNG seeded with the same preregistered SEED.
+    keep_chains = set(existing["chain"]) if len(existing) else set()
     rows = []
     rng = np.random.default_rng(SEED)
     for (chain, rep), grp in ev.groupby(["chain", "replica"]):
+        if chain in keep_chains:
+            continue
         z = np.load(PHYS / f"{chain}_R{rep}.npz", allow_pickle=False)
         n = len(z["times_ps"])
         amask = z["analysis_mask"]
@@ -105,7 +112,9 @@ def main():
         print(f"{chain}_R{rep}: {len(primary)} primary events, candidate controls done", flush=True)
         _ = pidxs  # silence linters; patch index check not needed for event-level exclusion
     df = pd.DataFrame(rows)
-    df.to_csv(RES / "control_windows.csv", index=False)
+    if len(existing):
+        df = pd.concat([existing, df], ignore_index=True)
+    df.to_csv(out_path, index=False)
     meta = {"seed": SEED, "n_controls_per_event": N_CONTROLS, "n_controls": len(df),
             "n_events_with_controls": int(df.event_id.nunique()) if len(df) else 0,
             "parameters": {"global_rel_min": GLOBAL_REL_MIN, "rmsd_max_A": RMSD_MAX,
