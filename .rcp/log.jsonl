@@ -48,5 +48,10 @@
     "at": "2027-01-01T03:08:12",
     "stage": "S4",
     "msg": "2qev_A baseline SLAE embeddings R1-R3 complete (90x145x128 each). Measured median encode time ~1.99-2.16 s/frame at145 residues (RTX3060 Laptop6GB, ~3.65GB peak), ~10x slower than90-residue3mx7_A. Full2qev primary event cache (11,216 unique frames) + control cache(2,663) at this rate is estimated ~8h; background extraction continues via resumable per-128-frame cache. No methods/threshold change. Core autonomous objective is otherwise evidenced: G2 locked, both SLAE checkpoints+ENSEMBITS verified, all4 ATLAS archives acquired/verified, physical event feasibility all chains, full G2-locked SLAE P1/S1/S2 analysis on3mx7_A complete and honestly negative/confounded, no MD launched, GitHub pushed."
+  },
+  {
+    "at": "2027-01-01T13:21:28",
+    "stage": "S4",
+    "msg": "2qev_A SLAE encoding and controls complete (575 control windows). Final combined stats and sensitivity run across142 events/710 controls. Raw continuous effect replicates but is physically confounded and binary threshold precursor non-specific; final verdict negative for distinct precursor mechanism. Git commit follows."
   }
 ]

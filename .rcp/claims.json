@@ -40,5 +40,51 @@
       }
     ],
     "at": "2027-01-01T02:02:11"
+  },
+  {
+    "id": "C3",
+    "text": "Combined two-protein pilot (3mx7_A 27 events + 2qev_A 115 events =142 events, 710 matched controls): pre-opening patch-mean normalized SLAE displacement elevation replicated in both proteins (mean paired delta 0.723, dz 0.597, stratified bootstrap CI 0.535 to 0.920, replica-cluster CI 0.595 to 1.130, permutation p=9.999e-05, 108/142 events positive; per protein delta 3mx7_A 1.431, 2qev_A 0.557).",
+    "kind": "computed",
+    "ref": "",
+    "strength": "supports",
+    "status": "open",
+    "evidence": [
+      {
+        "artifact": "05-analysis/results/events_precursor_summary.csv",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/pilot_feasibility_summary.json",
+        "locator": ""
+      }
+    ],
+    "at": "2027-01-01T13:21:27"
+  },
+  {
+    "id": "C4",
+    "text": "The combined continuous SLAE elevation fails preregistered incremental-information criterion: event patches already have lower pre-window native-contact retention (0.6729 vs 0.8281; 133/142 lower) and higher delta RSA (0.0686 vs 0.0224; 134/142 higher); after adjustment for physical changes plus baseline RMSF the intercept is not positive (OLS intercept -0.054, p=0.722 with delta RSA+contact; full model R2=0.302). Binary threshold-defined patch precursor is non-specific and lower in events (64/142) than controls (405/710), Fisher p=0.0097. H1 as a distinct reproducible precursor is not supported.",
+    "kind": "computed",
+    "ref": "",
+    "strength": "refutes",
+    "status": "open",
+    "evidence": [
+      {
+        "artifact": "05-analysis/results/sensitivity_physical_summary.json",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/binary_precursor_event_vs_control.csv",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/physical_prewindow_matched.csv",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/pilot_feasibility_summary.json",
+        "locator": ""
+      }
+    ],
+    "at": "2027-01-01T13:21:28"
   }
 ]
