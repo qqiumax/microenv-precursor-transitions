@@ -5,7 +5,7 @@
     "kind": "computed",
     "ref": "",
     "strength": "supports",
-    "status": "open",
+    "status": "dropped",
     "evidence": [
       {
         "artifact": "05-analysis/results/events_precursor_summary.csv",
@@ -16,7 +16,8 @@
         "locator": ""
       }
     ],
-    "at": "2027-01-01T02:02:11"
+    "at": "2027-01-01T02:02:11",
+    "note": "Superseded by combined two-protein claims C3/C4 after 2qev_A completed; original evidence files were overwritten with combined results."
   },
   {
     "id": "C2",
@@ -24,7 +25,7 @@
     "kind": "computed",
     "ref": "",
     "strength": "cannot",
-    "status": "open",
+    "status": "dropped",
     "evidence": [
       {
         "artifact": "05-analysis/results/sensitivity_physical_summary.json",
@@ -39,7 +40,8 @@
         "locator": ""
       }
     ],
-    "at": "2027-01-01T02:02:11"
+    "at": "2027-01-01T02:02:11",
+    "note": "Superseded by combined two-protein claims C3/C4 after 2qev_A completed; original evidence files were overwritten with combined results."
   },
   {
     "id": "C3",
@@ -55,6 +57,10 @@
       },
       {
         "artifact": "05-analysis/results/pilot_feasibility_summary.json",
+        "locator": ""
+      },
+      {
+        "artifact": "05-analysis/results/control_windows_summary.json",
         "locator": ""
       }
     ],
