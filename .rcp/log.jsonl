@@ -53,5 +53,10 @@
     "at": "2027-01-01T13:21:28",
     "stage": "S4",
     "msg": "2qev_A SLAE encoding and controls complete (575 control windows). Final combined stats and sensitivity run across142 events/710 controls. Raw continuous effect replicates but is physically confounded and binary threshold precursor non-specific; final verdict negative for distinct precursor mechanism. Git commit follows."
+  },
+  {
+    "at": "2027-01-01T13:25:16",
+    "stage": "S4",
+    "msg": "ARCHIVED 2027-01-01 by user instruction. Final files/verdict in pilot_feasibility_summary.json and sensitivity_physical_summary.json; claims C3/C4; GitHub remote qqiumax/microenv-precursor-transitions main ed10a9a (+ archival note commit)."
   }
 ]
